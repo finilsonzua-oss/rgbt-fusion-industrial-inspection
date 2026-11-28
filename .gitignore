@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Data, weights, and outputs: never commit (the images are not distributed)
+[0-9][0-9]_*/
+resultados_fase_*/
+runs/
+kit/
+LABELS/
+log.txt
+*.zip
+*.pt
+*.npz
+*.npy
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff

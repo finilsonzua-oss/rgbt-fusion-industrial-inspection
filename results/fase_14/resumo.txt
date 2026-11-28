@@ -1,0 +1,32 @@
+
+FUSÃO INICIAL (M5: RGB e térmica em 6 canais à entrada de um só YOLO11n) | mAP50-95 no test (128 pares) | média ±
+  desvio das sementes 0, 1, 2 | M1 a M4: valores do passo 11; M5: calculado aqui com o mesmo validador
+                                     limpo    média das 26  pior das 26   sem RGB  sem térmica   pior condição
+  M1 só RGB                  0.854 ± 0.008           0.813        0.024     0.024        0.854   rgb-missing
+  M2 só térmica              0.891 ± 0.017           0.843        0.026     0.891        0.026   thermal-missing
+  M3 fusão fixa              0.901 ± 0.014           0.879        0.831     0.831        0.842   rgb-missing
+  M4 fusão adaptativa        0.912 ± 0.011           0.885        0.835     0.835        0.842   rgb-missing
+  M5 fusão inicial           0.892 ± 0.015           0.874        0.826     0.839        0.826   thermal-missing
+
+  mAP50-95 no limpo por classe (média das sementes):
+                             cooling_fan         motor       reducer
+  M1 só RGB                        0.781         0.983         0.798
+  M2 só térmica                    0.756         0.993         0.924
+  M3 fusão fixa                    0.764         0.993         0.945
+  M4 fusão adaptativa              0.778         0.993         0.964
+  M5 fusão inicial                 0.779         0.992         0.904
+
+  Diferenças emparelhadas por semente (IC 95 % de t com 2 g.l.; só se afirma se o IC não incluir 0):
+                                              no limpo                    média das 26  condições +
+  M5 - M1                      +0.038 [+0.021; +0.054]         +0.060 [+0.021; +0.100]     24 de 26
+  M5 - M2                      +0.001 [-0.027; +0.029]         +0.031 [-0.017; +0.078]     12 de 26
+  M5 - M3                      -0.009 [-0.040; +0.023]         -0.006 [-0.034; +0.023]     11 de 26
+  M5 - M4                      -0.020 [-0.045; +0.005]         -0.011 [-0.037; +0.015]      6 de 26
+
+  Custo (semente 0; entrada 512x512, lote 1, sem a supressão de não máximos):
+                              parâmetros    GFLOPs  fp32 (ms)  fp16 (ms)
+  M1 só RGB                    2 605 369       4.2       16.7       19.4
+  M2 só térmica                2 605 369       4.2       19.2       18.8
+  M3 fusão fixa                4 168 473       6.6       28.7       31.2
+  M4 fusão adaptativa          4 201 371       6.6       26.7       30.3
+  M5 fusão inicial             2 605 801       4.2       22.4       21.2

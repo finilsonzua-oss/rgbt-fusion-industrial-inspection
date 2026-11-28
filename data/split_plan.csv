@@ -1,0 +1,61 @@
+equipment,unit,n_pairs,proposal,split,note
+COOLING_FAN,seq_00001_00019,19,train,train,scene 1: train (19 consecutive frames)
+COOLING_FAN,seq_00020_00021,2,exclude,exclude,scene 1: guard (2 consecutive frames)
+COOLING_FAN,seq_00022_00026,5,val,val,scene 1: val (5 consecutive frames)
+COOLING_FAN,seq_00027_00028,2,exclude,exclude,scene 1: guard (2 consecutive frames)
+COOLING_FAN,seq_00029_00033,5,test,test,scene 1: test (5 consecutive frames)
+COOLING_FAN,seq_00034_00039,6,train,train,scene 2: train (6 consecutive frames)
+COOLING_FAN,seq_00040_00040,1,exclude,exclude,scene 2: guard (1 consecutive frames)
+COOLING_FAN,seq_00041_00042,2,val,val,scene 2: val (2 consecutive frames)
+COOLING_FAN,seq_00043_00043,1,exclude,exclude,scene 2: guard (1 consecutive frames)
+COOLING_FAN,seq_00044_00045,2,test,test,scene 2: test (2 consecutive frames)
+COOLING_FAN,seq_00046_00055,10,train,train,scene 3: train (10 consecutive frames)
+COOLING_FAN,seq_00056_00056,1,exclude,exclude,scene 3: guard (1 consecutive frames)
+COOLING_FAN,seq_00057_00059,3,val,val,scene 3: val (3 consecutive frames)
+COOLING_FAN,seq_00060_00060,1,exclude,exclude,scene 3: guard (1 consecutive frames)
+COOLING_FAN,seq_00061_00063,3,test,test,scene 3: test (3 consecutive frames)
+COOLING_FAN,seq_00064_00084,21,train,train,scene 4: train (21 consecutive frames)
+COOLING_FAN,seq_00085_00086,2,exclude,exclude,scene 4: guard (2 consecutive frames)
+COOLING_FAN,seq_00087_00092,6,val,val,scene 4: val (6 consecutive frames)
+COOLING_FAN,seq_00093_00094,2,exclude,exclude,scene 4: guard (2 consecutive frames)
+COOLING_FAN,seq_00095_00100,6,test,test,scene 4: test (6 consecutive frames)
+MOTOR_1,capture_6.1_71.1_55.3,2,train,train,thermal capture 6.1_71.1_55.3
+MOTOR_1,capture_7.4_69.5_49.7,2,train,train,thermal capture 7.4_69.5_49.7
+MOTOR_1,capture_7.9_70.7_49.2,1,test,test,thermal capture 7.9_70.7_49.2
+MOTOR_1,capture_12.4_66.6_56.1,1,val,val,thermal capture 12.4_66.6_56.1
+MOTOR_1,capture_16.8_67.8_50.4,2,train,train,thermal capture 16.8_67.8_50.4
+MOTOR_2,b00,30,train,train,block of source frames b00
+MOTOR_2,b01,36,train,train,block of source frames b01
+MOTOR_2,b02,34,train,train,block of source frames b02
+MOTOR_2,b03,25,val,val,block of source frames b03
+MOTOR_2,b04,33,train,train,block of source frames b04
+MOTOR_2,b05,34,train,train,block of source frames b05
+MOTOR_2,b06,18,train,train,block of source frames b06
+MOTOR_2,b07,27,train,train,block of source frames b07
+MOTOR_2,b08,30,test,test,block of source frames b08
+MOTOR_2,b09,32,train,train,block of source frames b09
+MOTOR_2,b10,29,train,train,block of source frames b10
+MOTOR_2,b11,27,train,train,block of source frames b11
+MOTOR_2,b12,34,train,train,block of source frames b12
+MOTOR_2,b13,32,train,train,block of source frames b13
+MOTOR_2,b14,29,train,train,block of source frames b14
+MOTOR_2,b15,31,test,test,block of source frames b15
+MOTOR_2,b16,37,val,val,block of source frames b16
+MOTOR_2,b17,29,test,test,block of source frames b17
+MOTOR_2,b18,25,train,train,block of source frames b18
+MOTOR_2,b19,28,val,val,block of source frames b19
+REDUCER,R09_C1,48,train,train,RGB frame R09 x thermal capture C1
+REDUCER,R09_C2,48,train,train,RGB frame R09 x thermal capture C2
+REDUCER,R09_C3,47,train,train,RGB frame R09 x thermal capture C3
+REDUCER,R09_C4,7,val,val,RGB frame R09 x thermal capture C4
+REDUCER,R09_C5,7,test,test,RGB frame R09 x thermal capture C5
+REDUCER,R11_C1,48,train,train,RGB frame R11 x thermal capture C1
+REDUCER,R11_C2,48,train,train,RGB frame R11 x thermal capture C2
+REDUCER,R11_C3,47,train,train,RGB frame R11 x thermal capture C3
+REDUCER,R11_C4,7,val,val,RGB frame R11 x thermal capture C4
+REDUCER,R11_C5,7,test,test,RGB frame R11 x thermal capture C5
+REDUCER,R16_C1,48,train,train,RGB frame R16 x thermal capture C1
+REDUCER,R16_C2,48,train,train,RGB frame R16 x thermal capture C2
+REDUCER,R16_C3,47,train,train,RGB frame R16 x thermal capture C3
+REDUCER,R16_C4,7,val,val,RGB frame R16 x thermal capture C4
+REDUCER,R16_C5,7,test,test,RGB frame R16 x thermal capture C5

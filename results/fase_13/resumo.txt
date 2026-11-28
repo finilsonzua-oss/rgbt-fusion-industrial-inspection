@@ -1,0 +1,56 @@
+
+FUSÃO TARDIA DO M1 (RGB) COM O M2 (TÉRMICA) | mAP50-95 no test (128 pares) | média ± desvio das sementes 0, 1, 2 | M1
+  a M4: valores do passo 11; fusão tardia: calculada aqui
+  Regra principal (fixada antes de ver resultados): Weighted Boxes Fusion, IoU 0.55, pesos iguais, confiança = média x
+  min(2, n)/2. Regra de sensibilidade: união das deteções + supressão de não máximos a 0.7.
+                                       limpo    média das 26  pior das 26   sem RGB  sem térmica   pior condição
+  M1 só RGB                    0.854 ± 0.008           0.813        0.024     0.024        0.854   rgb-missing
+  M2 só térmica                0.891 ± 0.017           0.843        0.026     0.891        0.026   thermal-missing
+  M3 fusão fixa                0.901 ± 0.014           0.879        0.831     0.831        0.842   rgb-missing
+  M4 fusão adaptativa          0.912 ± 0.011           0.885        0.835     0.835        0.842   rgb-missing
+  Fusão tardia (WBF)           0.890 ± 0.008           0.887        0.850     0.868        0.850   thermal-missing
+  Fusão tardia (união+NMS)     0.897 ± 0.011           0.889        0.850     0.891        0.854   thermal-blur-1.00
+
+  mAP50-95 no limpo por classe (média das sementes):
+                               cooling_fan         motor       reducer
+  M1 só RGB                          0.781         0.983         0.798
+  M2 só térmica                      0.756         0.993         0.924
+  M3 fusão fixa                      0.764         0.993         0.945
+  M4 fusão adaptativa                0.778         0.993         0.964
+  Fusão tardia (WBF)                 0.771         0.990         0.907
+  Fusão tardia (união+NMS)           0.783         0.994         0.913
+
+  Diferenças emparelhadas por semente (IC 95 % de t com 2 g.l.; só se afirma se o IC não incluir 0):
+                                                        no limpo                    média das 26  condições +
+  Fusão tardia (WBF) - M1                +0.035 [+0.017; +0.054]         +0.074 [+0.060; +0.087]     25 de 26
+  Fusão tardia (WBF) - M2                -0.001 [-0.025; +0.022]         +0.044 [+0.027; +0.060]     19 de 26
+  Fusão tardia (WBF) - M3                -0.011 [-0.025; +0.002]         +0.008 [-0.008; +0.023]     17 de 26
+  Fusão tardia (WBF) - M4                -0.022 [-0.059; +0.015]         +0.002 [-0.020; +0.023]     11 de 26
+  Fusão tardia (união+NMS) - M1          +0.043 [+0.030; +0.055]         +0.076 [+0.068; +0.083]     24 de 26
+  Fusão tardia (união+NMS) - M2          +0.006 [-0.011; +0.023]         +0.046 [+0.033; +0.058]     23 de 26
+  Fusão tardia (união+NMS) - M3          -0.004 [-0.018; +0.011]         +0.010 [-0.002; +0.021]     18 de 26
+  Fusão tardia (união+NMS) - M4          -0.015 [-0.047; +0.017]         +0.004 [-0.013; +0.020]     11 de 26
+
+  Custo (passo 11, semente 0; entrada 512x512, lote 1, sem a supressão de não máximos):
+                                parâmetros    GFLOPs  fp32 (ms)  fp16 (ms)
+  M1 só RGB                      2 605 369       4.2       16.7       19.4
+  M2 só térmica                  2 605 369       4.2       19.2       18.8
+  M3 fusão fixa                  4 168 473       6.6       28.7       31.2
+  M4 fusão adaptativa            4 201 371       6.6       26.7       30.3
+  Fusão tardia = M1 + M2         5 210 738       8.4       36.0       38.2
+  (a fusão tardia precisa dos dois modelos completos e de duas passagens; a latência indicada é a soma, sem a fusão das caixas)
+
+CONFERÊNCIA DO CÁLCULO (M1 e M2 sozinhos, recalculados aqui, contra o validador do Ultralytics no passo 11)
+  84 valores comparados | maior diferença 0.0000 (M2 s2 thermal-noise-1.00: aqui 0.8539, passo 11 0.8539) | acima de 0.002: 0
+  OK: o cálculo daqui dá o mesmo que o validador (dentro de 0.002); os números da fusão tardia são comparáveis com os do passo 11.
+
+PARES REAIS DO TEST (20 pares x 3 sementes = 60 leituras por célula): quantas identificadas (deteção de maior confiança >= 0.25, classe certa, IoU >= 0,5 com a caixa anotada)
+                                             clean     rgb-lowlight-1.00    thermal-noise-1.00
+  M1 (recalculado aqui)                         60                    54                    60
+  M2 (recalculado aqui)                         60                    60                    42
+  Fusão tardia (WBF)                            60                    59                    55
+  Fusão tardia (união+NMS)                      60                    60                    60
+  M1 só RGB (passo 12)                          60                    53                    60
+  M2 só térmica (passo 12)                      57                    57                    40
+  M3 fusão fixa (passo 12)                      60                    50                    60
+  M4 fusão adaptativa (passo 12)                    60                    50                    60

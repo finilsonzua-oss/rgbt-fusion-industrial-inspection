@@ -1,0 +1,5 @@
+equipment,class_id,class_name
+COOLING_FAN,0,cooling_fan
+MOTOR_1,1,motor
+MOTOR_2,1,motor
+REDUCER,2,reducer

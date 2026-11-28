@@ -1,0 +1,10 @@
+# Versions used in the experiments (Python 3.12.10, Windows).
+# Install PyTorch first, as described in the README (CUDA 12.6 build).
+numpy==2.5.4
+pandas==3.1.1
+matplotlib==3.11.2
+pillow==13.0.0
+opencv-python==5.1.0.95
+psutil==7.2.2
+torch==2.14.0
+ultralytics==8.4.216
